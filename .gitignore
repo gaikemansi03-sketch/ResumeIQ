@@ -1,0 +1,10 @@
+# Secret files
+.env
+
+# Python cache/temp files
+__pycache__/
+*.pyc
+
+# Virtual environment folder (if you are using one)
+venv/
+.venv/
