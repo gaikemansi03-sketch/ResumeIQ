@@ -82,7 +82,12 @@ def get_ai_analysis(resume_text, job_desc=""):
     except json.JSONDecodeError:
         print("ERROR: Failed to parse JSON from AI.")
         return {"overall_score": 0, "candidate": {"name": "Error"}}
+
 # --- ROUTES ---
+@app.route('/', methods=['GET'])
+def index():
+    return jsonify({"status": "success", "message": "ResumeIQ API is live!"}), 200
+
 @app.route('/api/parse', methods=['POST'])
 def parse_resume():
     if 'resume' not in request.files:
@@ -97,7 +102,7 @@ def parse_resume():
         if not text.strip():
             raise Exception("Could not extract text from file.")
             
-        # 2. Analyze (No mock data fallback - if it fails, we see the error!)
+        # 2. Analyze
         analysis_result = get_ai_analysis(text, job_desc)
         
         return jsonify({"success": True, "data": analysis_result})
